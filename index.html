@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Romantic Surprise</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffdde1, #fccb90);
+    background-size: 400% 400%;
+    animation: gradient 10s ease infinite;
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+@keyframes gradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+#entry {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 999;
+}
+
+#entry button {
+    padding: 18px 35px;
+    font-size: 20px;
+    border: none;
+    border-radius: 30px;
+    background: pink;
+    cursor: pointer;
+}
+
+.section {
+    padding: 100px 20px;
+    min-height: 100vh;
+}
+
+.heart {
+    position: fixed;
+    top: -20px;
+    color: red;
+    font-size: 22px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to { transform: translateY(100vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="entry">
+    <h1>💖 Romantic Surprise 💖</h1>
+    <button onclick="startLove()">Tap to Enter</button>
+</div>
+
+<!-- MUSIC -->
+<audio id="music">
+    <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<div class="section">
+    <h1>Welcome ❤️</h1>
+    <p>Scroll karke hearts aur music check karo</p>
+</div>
+
+<script>
+function startLove() {
+    document.getElementById("entry").style.display = "none";
+
+    var song = document.getElementById("music");
+    song.play();
+
+    setInterval(createHeart, 400);
+}
+
+function createHeart() {
+    var heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(function() {
+        heart.remove();
+    }, 5000);
+}
+</script>
+
+</body>
+</html>
